@@ -1,0 +1,124 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+class Employee
+{
+private:
+    string Name;
+    int idNumber;
+    string Department;
+    string Position;
+
+public:
+
+    // Constructor with four parameters
+    Employee(string n, int id, string dep, string pos)
+    {
+        Name = n;
+        idNumber = id;
+        Department = dep;
+        Position = pos;
+    }
+
+    // Constructor with two parameters
+    Employee(string n, int id)
+    {
+        Name = n;
+        idNumber = id;
+        Department = "";
+        Position = "";
+    }
+
+    // Default Constructor
+    Employee()
+    {
+        Name = "";
+        idNumber = 0;
+        Department = "";
+        Position = "";
+    }
+
+    // Mutator Functions
+    void setName(string n)
+    {
+        Name = n;
+    }
+
+    void setIdNumber(int id)
+    {
+        idNumber = id;
+    }
+
+    void setDepartment(string dep)
+    {
+        Department = dep;
+    }
+
+    void setPosition(string pos)
+    {
+        Position = pos;
+    }
+
+    // Accessor Functions
+    string getName() const
+    {
+        return Name;
+    }
+
+    int getIdNumber() const
+    {
+        return idNumber;
+    }
+
+    string getDepartment() const
+    {
+        return Department;
+    }
+
+    string getPosition() const
+    {
+        return Position;
+    }
+};
+
+int main()
+{
+    Employee e1("Susan Meyers", 47899,
+                "Accounting", "Vice President");
+
+    Employee e2("Mark Jones", 39119,
+                "IT", "Programmer");
+
+    Employee e3("Jay Rogers", 81447,
+                "Manufacturing", "Engineer");
+
+    Employee e4("Lionel Messi", 52362,
+                "HR", "Manager");
+
+    Employee e5("Roger Federer", 54124,
+                "Finance", "Auditor");
+
+    Employee employees[] = {e1, e2, e3, e4, e5};
+
+    cout << left
+         << setw(20) << "Name"
+         << setw(15) << "ID Number"
+         << setw(20) << "Department"
+         << setw(20) << "Position" << endl;
+
+    cout << string(75, '-') << endl;
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << left
+             << setw(20) << employees[i].getName()
+             << setw(15) << employees[i].getIdNumber()
+             << setw(20) << employees[i].getDepartment()
+             << setw(20) << employees[i].getPosition()
+             << endl;
+    }
+
+    return 0;
+}
