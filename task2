@@ -1,0 +1,133 @@
+#include <iostream>
+using namespace std;
+
+class Counter
+{
+private:
+    int i;
+
+public:
+
+    // Default Constructor
+    Counter()
+    {
+        i = 0;
+    }
+
+    // Parameterized Constructor
+    Counter(int a_val)
+    {
+        i = a_val;
+    }
+
+    // Destructor
+    ~Counter()
+    {
+        cout << "Object is destroyed." << endl;
+    }
+
+    // Set Counter
+    void setCounter(int a_intgr)
+    {
+        i = a_intgr;
+    }
+
+    // Reset Counter
+    void reset()
+    {
+        i = 0;
+    }
+
+    // Get Counter
+    int getCounter() const
+    {
+        return i;
+    }
+
+    // Increment by 1
+    void increment()
+    {
+        i++;
+    }
+
+    // Increment by given value
+    void increment(int a_val)
+    {
+        i += a_val;
+    }
+
+    // Decrement by 1
+    void decrement()
+    {
+        i--;
+    }
+
+    // Decrement by given value
+    void decrement(int a_val)
+    {
+        i -= a_val;
+    }
+};
+
+// Function to print a rectangle
+void printRectangle(int length, int width)
+{
+    for (Counter row; row.getCounter() < length;
+         row.increment())
+    {
+        for (Counter col; col.getCounter() < width;
+             col.increment())
+        {
+            cout << "* ";
+        }
+
+        cout << endl;
+    }
+}
+
+// Function to print numbers in a range
+void printRange(int start, int end)
+{
+    Counter c(start);
+
+    while (c.getCounter() <= end)
+    {
+        cout << c.getCounter() << " ";
+        c.increment();
+    }
+
+    cout << endl;
+}
+
+int main()
+{
+    int length, width;
+
+    cout << "Enter length: ";
+    cin >> length;
+
+    cout << "Enter width: ";
+    cin >> width;
+
+    cout << "\nRectangle:\n";
+
+    if (length > 0 && width > 0)
+        printRectangle(length, width);
+    else
+        cout << "Invalid dimensions!\n";
+
+    int start, end;
+
+    cout << "\nEnter range start: ";
+    cin >> start;
+
+    cout << "Enter range end: ";
+    cin >> end;
+
+    if (start <= end)
+        printRange(start, end);
+    else
+        cout << "Invalid range!\n";
+
+    return 0;
+}
